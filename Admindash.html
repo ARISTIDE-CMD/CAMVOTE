@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord Admin - CamerVote</title>
+    <link rel="stylesheet" href="assets/fontawesome-free-6.7.2-web/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/Admindash.css">
+    <style>
+        /* Styles supplémentaires pour les résultats */
+        .results-section {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .winner-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            border: 2px solid gold;
+        }
+        
+        .winner-trophy {
+            font-size: 3rem;
+            color: gold;
+            margin-bottom: 1rem;
+        }
+        
+        .proclaim-btn {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .proclaim-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .candidate-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .candidate-result-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .vote-progress {
+            background: rgba(255, 255, 255, 0.2);
+            height: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .vote-progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .vote-count {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            color: #333;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff0;
+            animation: confetti-fall 5s linear infinite;
+            z-index: 1001;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">🗳️</div>
+            <h2>CamerVote Admin</h2>
+        </div>
+        
+        <div class="admin-info">
+            <div class="admin-avatar">AD</div>
+            <div class="admin-details">
+                <div class="admin-name">Admin Dupont</div>
+                <div class="admin-role">Administrateur Système</div>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <div class="nav-item active">
+                <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+                <span class="nav-text">Tableau de bord</span>
+            </div>
+           
+            <div class="nav-item">
+                <span class="nav-icon"><i class="fas fa-user-tie"></i></span>
+                <span class="nav-text">Gestion Candidats</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon"><i class="fas fa-vote-yea"></i></span>
+                <span class="nav-text">Processus de Vote</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon"><i class="fas fa-chart-bar"></i></span>
+                <span class="nav-text">Résultats</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon"><i class="fas fa-cogs"></i></span>
+                <span class="nav-text">Paramètres</span>
+            </div>
+           
+            <div class="nav-item">
+                <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>
+                <span class="nav-text"><a href="index.html">Déconnexion</a></span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="page-title">
+                <h1>Tableau de bord Administrateur</h1>
+                <p>Vue d'ensemble du système de vote électronique</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="updateResults()">
+                    <i class="fas fa-sync-alt"></i> Actualiser
+                </button>
+                <button class="btn btn-secondary" onclick="exportResultsAsPDF()">
+                    <i class="fas fa-download"></i> Exporter
+                </button>
+            </div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #e6f7ee; color: #007e33;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalVoters">0</div>
+                    <div class="stat-label">Électeurs inscrits</div>
+                    <div class="stat-trend">
+                        <i class="fas fa-arrow-up"></i> <span id="voterGrowth">5%</span> depuis hier
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #e6f0ff; color: #0066cc;">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalCandidates">0</div>
+                    <div class="stat-label">Candidats</div>
+                    <div class="stat-trend">
+                        <i class="fas fa-minus"></i> Aucun changement
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #fff4e6; color: #ff9500;">
+                    <i class="fas fa-vote-yea"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalVotes">0</div>
+                    <div class="stat-label">Votes enregistrés</div>
+                    <div class="stat-trend">
+                        <i class="fas fa-arrow-up"></i> <span id="voteGrowth">12%</span> depuis hier
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #fce8e8; color: #ce1126;">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="participationRate">70%</div>
+                    <div class="stat-label">Taux de participation</div>
+                    <div class="stat-trend">
+                        <i class="fas fa-arrow-up"></i> <span id="participationGrowth">8%</span> depuis hier
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Résultats et Proclamation -->
+        <div class="results-section">
+            <h2><i class="fas fa-trophy"></i> RÉSULTATS DES ÉLECTIONS</h2>
+            <p>Dernière mise à jour: <span id="lastUpdate">Aujourd'hui à 14:30</span></p>
+            
+            <div class="winner-card" id="winnerSection">
+                <div class="winner-trophy">🏆</div>
+                <h3>EN ATTENTE DES RÉSULTATS</h3>
+                <p>Proclamez les résultats pour révéler le gagnant</p>
+            </div>
+            
+            <button class="proclaim-btn" onclick="proclaimResults()">
+                <i class="fas fa-bullhorn"></i> PROCLAMER LES RÉSULTATS
+            </button>
+            
+            <div class="candidate-results" id="candidateResults">
+                <!-- Les résultats des candidats seront générés ici par JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-users"></i> Derniers électeurs inscrits
+                    </h3>
+                    <a href="#" class="view-all">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>ID</th>
+                            <th>Région</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dupont Jean</td>
+                            <td>ELECT-1001</td>
+                            <td>Centre</td>
+                            <td><span class="status-badge status-active">Actif</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ndiaye Fatou</td>
+                            <td>ELECT-1002</td>
+                            <td>Littoral</td>
+                            <td><span class="status-badge status-pending">En attente</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tchoua Marc</td>
+                            <td>ELECT-1003</td>
+                            <td>Ouest</td>
+                            <td><span class="status-badge status-active">Actif</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar"></i> Participation
+                    </h3>
+                </div>
+                <div class="chart-container">
+                    <div class="participation-chart">
+                        <div class="bar" style="height: 100%;">
+                            <div class="bar-label">100%</div>
+                        </div>
+                        <div class="bar" style="height: 80%;">
+                            <div class="bar-label">80%</div>
+                        </div>
+                        <div class="bar" style="height: 60%;">
+                            <div class="bar-label">60%</div>
+                        </div>
+                        <div class="bar" style="height: 40%;">
+                            <div class="bar-label">40%</div>
+                        </div>
+                        <div class="bar" style="height: 20%;">
+                            <div class="bar-label">20%</div>
+                        </div>
+                        <div class="bar" style="height: 0%;">
+                            <div class="bar-label">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal de proclamation -->
+        <div class="modal" id="resultsModal">
+            <div class="modal-content">
+                <h2>🎉 RÉSULTATS PROCLAMÉS !</h2>
+                <div id="modalWinner"></div>
+                <p>Les résultats ont été officiellement proclamés et sont maintenant publics.</p>
+                <button onclick="closeModal()" style="background: #007e33; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                    Fermer
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="admin-footer">
+            <p>&copy; 2023 VoteCam - Plateforme de Vote Électronique | Tous droits réservés</p>
+            <p>Dernière mise à jour: <span id="footerUpdate">Aujourd'hui à 14:30</span></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+<script src="assets/js/Admindash.js"></script>
+</body>
+</html>

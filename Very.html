@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification d'Inscription - CamerVote</title>
+    <link rel="stylesheet" href="assets/fontawesome-free-6.7.2-web/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/very.css">
+    <style>
+        /* Styles pour les messages de notification */
+        .notification {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #0c5460;
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .btn a {
+            color: inherit;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">🗳️</div>
+                <h1>CamerVote</h1>
+            </div>
+            <div class="elecam-badge">
+                <i class="fas fa-handshake"></i>
+                <span>Partenaire officiel ELECAM</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container verification-content">
+        <div class="verification-card">
+            <div class="card-header">
+                <span class="official-badge">Officiel</span>
+                <h2>Vérification d'Inscription Électorale</h2>
+                <p>Service de vérification en partenariat avec ELECAM</p>
+            </div>
+            
+            <!-- Messages de notification -->
+            <div id="notification" class="notification"></div>
+            <div id="loading" class="notification loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Vérification en cours...
+            </div>
+                
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                <ol>
+                    <li>Entrez votre numéro d'inscription d'électeur ELECAM et votre date de naissance</li>
+                    <li>Cliquez sur le bouton "Vérifier"</li>
+                    <li>Votre requête sera transmise de manière sécurisée au système ELECAM</li>
+                    <li>Si vous êtes inscrit, vous pourrez accéder au processus de vote en ligne</li>
+                    <li>Si vous n'êtes pas inscrit, vous serez redirigé vers la page d'accueil</li>
+                </ol>
+            </div>
+                
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="voterId">Numéro d'inscription électoral d'ELECAM</label>
+                    <input type="text" id="voterId" name="voter_code" placeholder="Ex: ELEC-100123456" required>
+                    <p class="form-note">Ce numéro se trouve sur votre carte d'électeur ou votre reçu d'inscription ELECAM</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="birthDate">Date de naissance</label>
+                    <input type="date" id="birthDate" name="birth_date" required>
+                </div>
+                
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-outline" id="backBtn">
+                        <i class="fas fa-arrow-left"></i> <a href="index.html">Retour</a>
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="verifyBtn">
+                        <i class="fas fa-search"></i> Vérifier
+                    </button>
+                </div>
+            </form>
+                
+            <!-- Results Section (initially hidden) -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h3 class="results-title">Résultats de la vérification ELECAM</h3>
+                    <span class="status-badge" id="statusBadge">Inscrit</span>
+                </div>
+                
+                <div class="voter-info">
+                    <div class="info-item">
+                        <div class="info-label">Nom complet</div>
+                        <div class="info-value" id="voterName">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Numéro électoral</div>
+                        <div class="info-value" id="voterNumber">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Date de naissance</div>
+                        <div class="info-value" id="voterBirthDate">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Centre de vote</div>
+                        <div class="info-value" id="votingCenter">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Bureau de vote</div>
+                        <div class="info-value" id="votingOffice">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Circonscription</div>
+                        <div class="info-value" id="votingDistrict">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Région</div>
+                        <div class="info-value" id="votingRegion">-</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Statut</div>
+                        <div class="info-value" id="voterStatus">-</div>
+                    </div>
+                </div>
+                
+                <div class="verification-actions">
+                    <button class="btn btn-outline" id="newSearchBtn">
+                        <i class="fas fa-redo"></i> Nouvelle recherche
+                    </button>
+                    <button class="btn btn-primary" id="proceedToVoteBtn">
+                        <i class="fas fa-vote-yea"></i> Procéder au vote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>À propos de CamerVote</h3>
+                <p>Plateforme officielle de vote en ligne pour les élections présidentielles camerounaises, permettant aux électeurs inscrits de voter à distance.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Assistance</h3>
+                <p>Si vous rencontrez des problèmes avec votre inscription, contactez le support ELECAM:</p>
+                <p>Email: camervote@gmail.com</p>
+                <p>Téléphone: +237 222 22 22 22</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens utiles</h3>
+                <ul>
+                    <li><a href="#">Site officiel d'ELECAM</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2025 CamerVote</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/very.js">
+       
+    </script>
+</body>
+</html>

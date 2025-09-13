@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter - Camervote</title>
+    <link rel="stylesheet" href="assets/css/vote.css">
+    <link rel="stylesheet" href="assets/fontawesome-free-6.7.2-web/css/all.min.css">
+    <style>
+        /* Styles pour les messages de chargement et d'erreur */
+        .loading-container {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner {
+            font-size: 48px;
+            color: #9FEE9D;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .retry-button {
+            background-color: #9FEE9D;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">🗳️</div>
+                <h1>Camervote</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar"></div>
+                <div id="codeVoter"></div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Voting Process Indicator -->
+    <div class="container voting-process">
+        <div class="process-steps">
+            <div class="process-step step-completed">
+                <div class="step-icon"><i class="fas fa-user-check"></i></div>
+                <div class="step-text">Identification</div>
+            </div>
+            <div class="process-step step-completed">
+                <div class="step-icon"><i class="fas fa-lock"></i></div>
+                <div class="step-text">Vérification</div>
+            </div>
+            <div class="process-step step-active">
+                <div class="step-icon"><i class="fas fa-vote-yea"></i></div>
+                <div class="step-text">Vote</div>
+            </div>
+            <div class="process-step">
+                <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="step-text">Confirmation</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Voting Content -->
+    <main class="container voting-content">
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-container">
+            <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>
+            <p>Chargement des candidats...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div id="errorState" class="error-message" style="display: none;">
+            <h3><i class="fas fa-exclamation-triangle"></i> Erreur de chargement</h3>
+            <p>Impossible de charger la liste des candidats. Veuillez réessayer.</p>
+            <button class="retry-button" id="retryButton"><i class="fas fa-redo"></i> Réessayer</button>
+        </div>
+        
+        <!-- Voting Card (initially hidden) -->
+        <div class="voting-card" id="votingCard" style="display: none;">
+            <div class="card-header">
+                <h2>Élections Présidentielles 2025</h2>
+                <p>Votez pour votre candidat préféré</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="election-info">
+                    <h3 class="election-title">Président de la République du Cameroun</h3>
+                    <p class="election-date">Date du vote: 12 Octobre 2025</p>
+                </div>
+                
+                <div class="candidates-section">
+                    <h3 class="section-title">Sélectionnez votre candidat</h3>
+                    
+                    <div class="candidates-grid" id="candidatesGrid">
+                        <!-- Les candidats seront chargés dynamiquement ici -->
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="cancelBtn">
+                        <i class="fas fa-arrow-left"></i><a href="index.html">Retour</a> 
+                    </button>
+                    <button class="btn btn-primary btn-disabled" id="voteBtn" disabled>
+                        <i class="fas fa-vote-yea"></i> Confirmer mon vote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Vote Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+        <div class="confirmation-modal">
+            <div class="modal-header">
+                <h2>Confirmer votre vote</h2>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir voter pour ce candidat ? Cette action est irréversible.</p>
+                
+                <div class="selected-candidate">
+                    <img id="modal-candidate-image" src="" alt="Candidate" class="selected-candidate-image">
+                    <div class="selected-candidate-info">
+                        <div id="modal-candidate-name" class="selected-candidate-name"></div>
+                        <div id="modal-candidate-party" class="selected-candidate-party"></div>
+                    </div>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button class="btn btn-outline" id="modalCancelBtn">
+                        <i class="fas fa-times"></i> Annuler
+                    </button>
+                    <button class="btn btn-primary" id="modalConfirmBtn">
+                        <i class="fas fa-check"></i> Confirmer mon vote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Vote Success Screen (initially hidden) -->
+    <div class="voting-card" id="successScreen" style="display: none;">
+        <div class="vote-success">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 class="success-title">Vote enregistré avec succès !</h2>
+            <p class="success-message">Merci d'avoir participé aux élections présidentielles 2025. Votre vote a été enregistré de manière sécurisée et anonyme.</p>
+            <button class="btn btn-primary" id="returnBtn">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>À propos de CamerVote</h3>
+                <p>Plateforme officielle de vote en ligne pour les élections présidentielles camerounaises, permettant aux électeurs inscrits de voter à distance.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Sécurité et confidentialité</h3>
+                <p>Votre vote est anonyme et sécurisé. Le système garantit l'intégrité du processus électoral.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: camervote@gmail.com</p>
+                <p>Téléphone: +237 XXX XX XX XX</p>
+                <p>Adresse: Yaoundé, Cameroun</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 CamerVote</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/vote.js"></script>
+      
+    </script>
+</body>
+</html>

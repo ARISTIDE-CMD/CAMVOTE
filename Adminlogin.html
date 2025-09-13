@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Administrateur - eVoteCam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0072c6 0%, #ce1126 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: #0072c6;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .login-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .input-with-icon input:focus {
+            outline: none;
+            border-color: #0072c6;
+            box-shadow: 0 0 0 3px rgba(0, 114, 198, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: #ce1126;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+        }
+        
+        .btn-primary:hover {
+            background: #a50d20;
+        }
+        
+        .login-footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .login-footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .security-notice {
+            background: #eef5ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .security-notice h3 {
+            color: #0072c6;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .security-features {
+            list-style: none;
+            margin-top: 10px;
+        }
+        
+        .security-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .security-features i {
+            color: #0072c6;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 500px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .login-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1><i class="fas fa-lock"></i> Connexion Administrateur</h1>
+            <p>eVoteCam - Plateforme de gestion électorale</p>
+        </div>
+        
+        <div class="login-form">
+            <div id="errorAlert" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i> <span id="errorMessage"></span>
+            </div>
+            
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" placeholder="Entrez votre nom d'utilisateur" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="password" name="password" placeholder="Entrez votre mot de passe" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+            
+            <div class="security-notice">
+                <h3><i class="fas fa-shield-alt"></i> Sécurité renforcée</h3>
+                <p>Cette interface est réservée aux administrateurs autorisés d'ELECAM.</p>
+                <ul class="security-features">
+                    <li><i class="fas fa-check-circle"></i> Authentification à deux facteurs</li>
+                    <li><i class="fas fa-check-circle"></i> Surveillance des connexions</li>
+                    <li><i class="fas fa-check-circle"></i> Chiffrement des données</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="login-footer">
+            <p>&copy; 2024 ELECAM - Élections Cameroun. Tous droits réservés.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorAlert = document.getElementById('errorAlert');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Réinitialiser les messages d'erreur
+            errorAlert.style.display = 'none';
+            
+            // Validation basique
+            if (!username || !password) {
+                errorMessage.textContent = 'Veuillez remplir tous les champs.';
+                errorAlert.style.display = 'block';
+                return;
+            }
+            
+            // Simulation de vérification des identifiants
+            // En production, cela serait remplacé par une requête AJAX vers le serveur
+            if (username === 'admin' && password === 'admin123') {
+                // Redirection vers le dashboard administrateur
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                errorMessage.textContent = 'Nom d\'utilisateur ou mot de passe incorrect.';
+                errorAlert.style.display = 'block';
+                
+                // Effacer le mot de passe
+                document.getElementById('password').value = '';
+                
+                // Secouer l'animation pour indiquer une erreur
+                const inputs = document.querySelectorAll('input');
+                inputs.forEach(input => {
+                    input.style.animation = 'shake 0.5s';
+                    input.addEventListener('animationend', () => {
+                        input.style.animation = '';
+                    });
+                });
+            }
+        });
+        
+        // Ajouter l'animation shake
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

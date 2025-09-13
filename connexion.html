@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - CamerVote</title>
+    <link rel="stylesheet" href="assets/fontawesome-free-6.7.2-web/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/inscription.css">
+    <style>
+        /* Styles pour les messages de notification */
+        .notification {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+        
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            border: 2px solid #bbdefb;
+        }
+        
+        .form-footer a {
+            color: #9FEE9D;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .form-footer a:hover {
+            color: #6BCB77;
+            text-decoration: underline;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .server-status {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .server-online {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .server-offline {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Section formulaire à gauche -->
+        <div class="form-container">
+            <!-- Titre du formulaire -->
+            <h1><a href="index.html"><i class="fas fa-home"></i></a>Connexion</h1>
+            
+            <!-- Messages de notification -->
+            <div id="notification" class="notification"></div>
+            <div id="loading" class="notification loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Connexion en cours...
+            </div>
+            
+            <!-- Statut du serveur -->
+            <div id="serverStatus" class="server-status server-offline">
+                <i class="fas fa-server"></i> Vérification du serveur...
+            </div>
+            
+            <!-- Formulaire de connexion -->
+            <form class="signup-form" id="loginForm">
+                <!-- Champ Email -->
+                <div class="input-group">
+                    <i class="fas fa-envelope icon"></i>
+                    <input type="email" id="email" name="email" placeholder="Votre adresse email" required>
+                </div>
+
+                <!-- Champ Mot de passe -->
+                <div class="input-group">
+                    <i class="fas fa-lock icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+                    <span class="password-toggle" onclick="togglePassword()">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                
+                <!-- Ligne séparatrice -->
+                <div class="separator"></div>
+                
+                <!-- Bouton de connexion -->
+                <button type="submit" class="signup-btn" id="submitBtn">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+            
+            <!-- Liens en bas du formulaire -->
+            <div class="form-footer">
+                <p>Pas de compte ? <a href="inscription.html">Inscrivez-vous ici</a></p>
+                <p>Mot de passe oublié ? <a href="#" onclick="showPasswordHelp()">Réinitialiser</a></p>
+                
+                <div class="social-links">
+                    <p>Retrouvez-nous sur :</p>
+                    <div class="social-icons">
+                        <a aria-label="Google" href="#" class="icon-reseaux"><i class="fab fa-google social-icon"></i></a>
+                        <a aria-label="Facebook" href="#" class="icon-reseaux"><i class="fab fa-facebook social-icon"></i></a>
+                        <a aria-label="Instagram" href="#" class="icon-reseaux"><i class="fab fa-instagram social-icon"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section image à droite -->
+        <div class="image-container">
+            <div class="image-overlay">
+                <h2>Bienvenue sur CamerVote</h2>
+                <p>Plateforme sécurisée de vote électronique</p>
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Système 100% sécurisé</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/connexion.js">
+      
+    </script>
+</body>
+</html>

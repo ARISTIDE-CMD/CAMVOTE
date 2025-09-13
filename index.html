@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CamerVote - Plateforme de Vote en Ligne</title>
+    <link rel="stylesheet" href="assets/css/styl.css">
+    <link rel="stylesheet" href="assets/fontawesome-free-6.7.2-web/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">🗳️</div>
+                <h1>CamerVote</h1>
+            </div>
+            <div class="auth-buttons">
+             <button class="btn btn-outline" id="loginBtn"><i class="fas fa-user"><a href="connexion.html">Connexion</a></i></button>
+             <button class="btn btn-primary" id="registerBtn"><i class=""><a href="inscription.html">S'inscrire</a></button>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Plateforme de Vote en Ligne pour les Élections Présidentielles</h2>
+            <p>CamerVote permet aux électeurs camerounais inscrits physiquement aux élections présidentielles de voter en ligne s'ils ne peuvent se rendre au bureau de vote le jour de l'élection.</p>
+            <button class="btn btn-primary"><a href="Very.html">verifier votre inscription</a></button>
+        </div>
+    </section>
+  
+    
+    <div class="container">
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Sécurité Renforcée</h3>
+                <p>Système de vote sécurisé avec chiffrement de bout en bout pour garantir l'intégrité des résultats.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Accessible Partout</h3>
+                <p>Accédez à la plateforme depuis votre ordinateur, tablette ou smartphone avec une connexion internet.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Vérification en Temps Réel</h3>
+                <p>Vérifiez votre inscription et votre statut de vote en temps réel grâce à notre système intégré.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="auth-modals" id="loginModal">
+        <div class="auth-form">
+            <span class="close-btn" id="closeLogin">&times;</span>
+            <h2>Connexion</h2>
+            <div class="form-group">
+                <label for="loginEmail">Numéro d'identification</label>
+                <input type="text" id="loginEmail" placeholder="Votre numéro d'électeur">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Mot de passe</label>
+                <input type="password" id="loginPassword" placeholder="Votre mot de passe">
+            </div>
+            <button class="btn btn-primary" style="width: 100%">Se connecter</button>
+            <div class="form-footer">
+                <p>Vous n'avez pas de compte? <a href="inscription.html" id="switchToRegister">S'inscrire</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="auth-modals" id="registerModal">
+        <div class="auth-form">
+            <span class="close-btn" id="closeRegister">&times;</span>
+            <h2>Inscription</h2>
+            <div class="form-group">
+                <label for="regNumber">Numéro d'identification électoral</label>
+                <input type="text" id="regNumber" placeholder="Votre numéro d'électeur">
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Adresse email</label>
+                <input type="email" id="regEmail" placeholder="Votre adresse email">
+            </div>
+            <div class="form-group">
+                <label for="regPhone">Numéro de téléphone</label>
+                <input type="tel" id="regPhone" placeholder="Votre numéro de téléphone">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Mot de passe</label>
+                <input type="password" id="regPassword" placeholder="Créez un mot de passe">
+            </div>
+            <button class="btn btn-primary" style="width: 100%">S'inscrire</button>
+            <div class="form-footer">
+                <p>Vous avez déjà un compte? <a href="#" id="switchToLogin">Se connecter</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>À propos de CamerVote</h3>
+                <p>Plateforme officielle de vote en ligne<br> pour les élections présidentielles <br>camerounaises, permettant aux électeurs inscrits <br>de voter à distance.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Comment voter</a></li>
+                    <li><a href="#">Résultats </a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+               <li> Email: camervote@gmail.com</li>
+                <li> Téléphone: +237 XXX XX XX XX</li>
+              <li>   Adresse: Yaoundé, Cameroun</li>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 CamerVote </p>
+        </div>
+    </footer>
+
+    
+    <script src="javascript/index.js"></script>
+</body>
+</html>
